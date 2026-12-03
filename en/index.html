@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iamhotcenplotz</title>
+<meta name="description" content="Welcome to Jiyu&#39;s blog">
+<meta property="og:type" content="website">
+<meta property="og:title" content="iamhotcenplotz">
+<meta property="og:description" content="Welcome to Jiyu&#39;s blog">
+<meta property="og:url" content="https://www.iamhotcenplotz.com/en/index.html">
+<meta property="og:image" content="https://www.iamhotcenplotz.com/images/1795938397387944763-43d9942853e5.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/images/1795938397387944763-43d9942853e5.png">
+<link rel="canonical" href="https://www.iamhotcenplotz.com/en/index.html">
+<link rel="alternate" hreflang="zh" href="https://www.iamhotcenplotz.com/zh/index.html">
+<link rel="alternate" hreflang="en" href="https://www.iamhotcenplotz.com/en/index.html">
+<link rel="alternate" hreflang="x-default" href="https://www.iamhotcenplotz.com/en/index.html">
+
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+  
+  
+  
+  
+  if (window.mermaid) {
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "base",
+      themeVariables: {
+        background: "#fffdf8",
+        primaryColor: "#f0e2d8",
+        primaryTextColor: "#23201c",
+        primaryBorderColor: "#a8562f",
+        lineColor: "#8a8176",
+        secondaryColor: "#f6f3ed",
+        tertiaryColor: "#fffdf8",
+        fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+        fontSize: "15px",
+        mainBkg: "#f0e2d8",
+        nodeBorder: "#a8562f",
+        nodeTextColor: "#23201c",
+        textColor: "#23201c",
+        labelBackground: "#fffdf8",
+        edgeLabelBackground: "#fffdf8",
+        defaultLinkColor: "#8a8176",
+        clusterBkg: "#f6f3ed",
+        clusterBorder: "#e6dfd3",
+        titleColor: "#23201c",
+        actorBkg: "#f0e2d8",
+        actorBorder: "#a8562f",
+        actorTextColor: "#23201c",
+        signalColor: "#8a8176",
+        signalTextColor: "#23201c"
+      }
+    });
+    mermaid.run({ querySelector: ".mermaid" });
+  }
+
+  
+  
+  document.querySelectorAll(".lang-switch").forEach(function (sw) {
+    var thumb = sw.querySelector(".lang-thumb");
+    var travel = 39; 
+    var dragging = false, moved = false, startX = 0, base = 0, pressed = null;
+
+    function go(lang) {
+      if (!lang || lang === sw.getAttribute("data-current")) return;
+      var url = sw.getAttribute(lang === "en" ? "data-en" : "data-zh");
+      if (url) window.location.href = url;
+    }
+    sw.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      dragging = true; moved = false; startX = e.clientX;
+      base = sw.getAttribute("data-current") === "en" ? travel : 0;
+      var opt = e.target.closest ? e.target.closest(".lang-opt") : null;
+      pressed = opt ? opt.getAttribute("data-lang") : null;
+      thumb.style.transition = "none";
+      try { sw.setPointerCapture(e.pointerId); } catch (ignore) {}
+    });
+    sw.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 3) moved = true;
+      if (!moved) return;
+      var x = Math.max(0, Math.min(travel, base + dx));
+      thumb.style.transform = "translateX(" + x + "px)";
+    });
+    function finish(e) {
+      if (!dragging) return;
+      dragging = false;
+      thumb.style.transition = "";
+      thumb.style.transform = "";
+      if (!moved) { go(pressed); pressed = null; return; }
+      var dx = e.clientX - startX;
+      var current = sw.getAttribute("data-current");
+      go(current === "en" ? (dx < -12 ? "zh" : "en") : (dx > 12 ? "en" : "zh"));
+      pressed = null;
+    }
+    sw.addEventListener("pointerup", finish);
+    sw.addEventListener("pointercancel", function () {
+      dragging = false; pressed = null;
+      thumb.style.transition = ""; thumb.style.transform = "";
+    });
+    sw.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); go("zh"); }
+      if (e.key === "ArrowRight") { e.preventDefault(); go("en"); }
+    });
+    sw.querySelectorAll(".lang-opt").forEach(function (btn) {
+      btn.addEventListener("click", function () { if (!moved) go(btn.getAttribute("data-lang")); });
+    });
+  });
+});
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="site-title"><a href="/en/index.html">iamhotcenplotz</a></div>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="/en/index.html">Home</a><a href="/en/index.html#posts">Posts</a>
+    </nav>
+    <div class="header-actions">
+      
+      <div class="lang-switch" data-current="en" data-zh="/zh/index.html" data-en="/en/index.html"
+           role="group" aria-label="语言切换">
+        <span class="lang-thumb" aria-hidden="true"></span>
+        <button type="button" class="lang-opt" data-lang="zh"
+                aria-pressed="false" aria-label="切换为中文">中</button>
+        <button type="button" class="lang-opt active" data-lang="en"
+                aria-pressed="true" aria-label="Switch to English">EN</button>
+      </div>
+      <div class="social-icons">
+        <a href="https://github.com/thisishotcenplotz" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="container"><section class="hero"><p class="eyebrow">BLOG / NOTES</p><h1>iamhotcenplotz</h1><p class="lede">Welcome to Jiyu&#39;s blog</p></section><section id="posts" class="post-list"><div class="section-head"><h2>Posts</h2><span class="count">1 posts</span></div><article class="post-row"><time datetime="2026-11-29T20:44:28+08:00">2026.11.29</time><div class="post-info"><h3><a href="/en/posts/post-1795956268361827841.html">I Just Wanted Blogging to Be a Little Easier</a></h3><p class="excerpt">One weekend, I quit patching Hugo and built my own place to write. Most of those two days went into telling the AI &#39;nah, this still isn&#39;t right.&#39; The best part when it was done: I finish a post, and the rest basically takes care of itself.</p></div></article></section></main>
+<footer class="site-footer">
+  <span class="footer-copy">© 2026 MyBlogOS</span>
+  
+</footer>
+</body>
+</html>

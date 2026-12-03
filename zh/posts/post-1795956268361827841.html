@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>写博客这件事，我想让它再简单一点 · iamhotcenplotz</title>
+<meta name="description" content="Welcome to Jiyu&#39;s blog">
+<meta property="og:type" content="article">
+<meta property="og:title" content="写博客这件事，我想让它再简单一点">
+<meta property="og:description" content="周末两天，没再修 Hugo，自己搭了个写东西的地方。大部分时间都花在跟 AI 说「这儿不太对」上。做完了最舒服的一点：文章写完，剩下的事基本不用再操心。">
+<meta property="og:url" content="https://www.iamhotcenplotz.com/zh/posts/post-1795956268361827841.html">
+<meta property="og:image" content="https://www.iamhotcenplotz.com/images/1795960011884266004-7ba3f8e985a0.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/images/1795938397387944763-43d9942853e5.png">
+<link rel="canonical" href="https://www.iamhotcenplotz.com/zh/posts/post-1795956268361827841.html">
+<link rel="alternate" hreflang="zh" href="https://www.iamhotcenplotz.com/zh/posts/post-1795956268361827841.html">
+<link rel="alternate" hreflang="en" href="https://www.iamhotcenplotz.com/en/posts/post-1795956268361827841.html">
+<link rel="alternate" hreflang="x-default" href="https://www.iamhotcenplotz.com/zh/posts/post-1795956268361827841.html">
+
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+  
+  
+  
+  
+  if (window.mermaid) {
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "base",
+      themeVariables: {
+        background: "#fffdf8",
+        primaryColor: "#f0e2d8",
+        primaryTextColor: "#23201c",
+        primaryBorderColor: "#a8562f",
+        lineColor: "#8a8176",
+        secondaryColor: "#f6f3ed",
+        tertiaryColor: "#fffdf8",
+        fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+        fontSize: "15px",
+        mainBkg: "#f0e2d8",
+        nodeBorder: "#a8562f",
+        nodeTextColor: "#23201c",
+        textColor: "#23201c",
+        labelBackground: "#fffdf8",
+        edgeLabelBackground: "#fffdf8",
+        defaultLinkColor: "#8a8176",
+        clusterBkg: "#f6f3ed",
+        clusterBorder: "#e6dfd3",
+        titleColor: "#23201c",
+        actorBkg: "#f0e2d8",
+        actorBorder: "#a8562f",
+        actorTextColor: "#23201c",
+        signalColor: "#8a8176",
+        signalTextColor: "#23201c"
+      }
+    });
+    mermaid.run({ querySelector: ".mermaid" });
+  }
+
+  
+  
+  document.querySelectorAll(".lang-switch").forEach(function (sw) {
+    var thumb = sw.querySelector(".lang-thumb");
+    var travel = 39; 
+    var dragging = false, moved = false, startX = 0, base = 0, pressed = null;
+
+    function go(lang) {
+      if (!lang || lang === sw.getAttribute("data-current")) return;
+      var url = sw.getAttribute(lang === "en" ? "data-en" : "data-zh");
+      if (url) window.location.href = url;
+    }
+    sw.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      dragging = true; moved = false; startX = e.clientX;
+      base = sw.getAttribute("data-current") === "en" ? travel : 0;
+      var opt = e.target.closest ? e.target.closest(".lang-opt") : null;
+      pressed = opt ? opt.getAttribute("data-lang") : null;
+      thumb.style.transition = "none";
+      try { sw.setPointerCapture(e.pointerId); } catch (ignore) {}
+    });
+    sw.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 3) moved = true;
+      if (!moved) return;
+      var x = Math.max(0, Math.min(travel, base + dx));
+      thumb.style.transform = "translateX(" + x + "px)";
+    });
+    function finish(e) {
+      if (!dragging) return;
+      dragging = false;
+      thumb.style.transition = "";
+      thumb.style.transform = "";
+      if (!moved) { go(pressed); pressed = null; return; }
+      var dx = e.clientX - startX;
+      var current = sw.getAttribute("data-current");
+      go(current === "en" ? (dx < -12 ? "zh" : "en") : (dx > 12 ? "en" : "zh"));
+      pressed = null;
+    }
+    sw.addEventListener("pointerup", finish);
+    sw.addEventListener("pointercancel", function () {
+      dragging = false; pressed = null;
+      thumb.style.transition = ""; thumb.style.transform = "";
+    });
+    sw.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); go("zh"); }
+      if (e.key === "ArrowRight") { e.preventDefault(); go("en"); }
+    });
+    sw.querySelectorAll(".lang-opt").forEach(function (btn) {
+      btn.addEventListener("click", function () { if (!moved) go(btn.getAttribute("data-lang")); });
+    });
+  });
+});
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="site-title"><a href="/index.html">iamhotcenplotz</a></div>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="/zh/index.html">首页</a><a href="/zh/index.html#posts">文章</a>
+    </nav>
+    <div class="header-actions">
+      
+      <div class="lang-switch" data-current="zh" data-zh="/zh/posts/post-1795956268361827841.html" data-en="/en/posts/post-1795956268361827841.html"
+           role="group" aria-label="语言切换">
+        <span class="lang-thumb" aria-hidden="true"></span>
+        <button type="button" class="lang-opt active" data-lang="zh"
+                aria-pressed="true" aria-label="切换为中文">中</button>
+        <button type="button" class="lang-opt" data-lang="en"
+                aria-pressed="false" aria-label="Switch to English">EN</button>
+      </div>
+      <div class="social-icons">
+        <a href="https://github.com/thisishotcenplotz" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="container"><article class="prose"><header class="post-head"><p class="eyebrow">文章</p><h1>写博客这件事，我想让它再简单一点</h1><div class="post-meta"><time datetime="2026-11-29T20:44:28+08:00">2026 年 11 月 29 日</time><span class="sep">·</span><span>12 分钟阅读</span></div></header><div class="prose-body"><p>周末的早上，我突然不太想继续折腾原来那个 Hugo 博客了。</p>
+<p>其实 Hugo 本身没什么问题。它很快、很稳定，作为一个静态博客系统，该有的东西基本都有。但用得时间长了，我总觉得有些事情做起来不够顺手。写篇文章要处理图片，修改内容要考虑不同平台，想增加一点新功能又得翻配置、改模板。每件事都不算麻烦，但零零碎碎加起来，慢慢就有点不想折腾了。</p>
+<p>于是我干脆换了个思路：与其继续修修补补，不如自己做一个真正符合使用习惯的博客管理平台。</p>
+<p>这次没有给自己定什么特别复杂的计划。趁着周末有时间，打开 WorkBuddy，开始聊需求、写代码、看效果、改东西。折腾了两天，原本只是脑子里的一个想法，居然真的变成了一套可以正常使用的系统。</p>
+<p>现在回头看，整个过程还挺有意思。</p>
+<p><img src="/images/1795960011884266004-7ba3f8e985a0.png" alt="周末桌前：笔记本、咖啡、草稿纸与自然光"></p>
+<h2>Hugo 没有不好，只是我想让它更符合自己的习惯</h2>
+<p>用了这么多年 Hugo，我其实一直挺喜欢它的。</p>
+<p>但随着写的东西越来越多，需求也慢慢增加。双语文章、图片管理、不同平台的发布、文章修改、统计数据……这些事情原本都可以通过各种工具解决，只是每多一个需求，似乎就多了一点需要自己处理的东西。</p>
+<p>有时候我只是想写一篇文章，却需要先处理图片，确认路径，调整 Markdown，再考虑最后要发布到哪里。</p>
+<p>如果同时维护多个平台，还得分别考虑不同平台的内容格式和发布方式。</p>
+<p>说起来都是小事。但我发现，真正影响我使用一个工具的，往往就是这些小事。</p>
+<p>我一直有一个比较简单的想法：<strong>我自己开发的工具，最好能让我尽可能懒。</strong></p>
+<p>不是说什么都不做，而是那些重复的、没有必要的操作，工具应该替我处理掉。</p>
+<p>图片上传之后，路径应该自动处理好；文章写完之后，预览应该随时能看到；发布的时候，不应该让我再去研究一堆配置；一些合理的默认设置，应该在系统设计的时候就考虑好，而不是把选择题留给用户。</p>
+<p>我希望打开这个系统的时候，能直接做我想做的事，而不是先研究这个系统怎么用。</p>
+<p>所以这次，我想做的不只是一个能写 Markdown、能生成静态页面的博客，而是一个从文章编辑、素材管理到不同平台发布，都尽量顺手的工具。</p>
+<h2>一个周末，反复说「不太对」</h2>
+<p>这次开发的大部分时间，其实不是在想技术怎么实现。</p>
+<p>而是在不断地体验，然后告诉 AI：这个地方不太对。</p>
+<p>有些东西第一版做出来确实能用，但真正操作起来才发现，设计得不够舒服。</p>
+<p>比如文章发布。</p>
+<p>最开始，发布操作放在弹窗里面，需要打开、选择平台、确认，然后再完成操作。功能本身没什么问题，但我实际用了一下，感觉还是太麻烦了。</p>
+<p>我不想每次发布文章都进入一个额外的页面或者弹窗。我更希望在文章列表里，直接找到当前文章，展开对应的平台，然后就能看到发布状态、进行发布或者撤回操作。</p>
+<p>于是又改。</p>
+<p>再比如三个平台的发布逻辑。</p>
+<p>一开始看起来，只要能选择发布到哪些平台就可以了。但真正想清楚之后，我发现这并不是我要的。</p>
+<p>我希望三个平台是完全独立的。</p>
+<p>发到个人博客，不代表 GitHub 一定要同步；公众号发了草稿，也不影响个人博客的正常发布。某个平台的文章想撤回，其他平台的内容不应该跟着受到影响。以后想重新发布，也应该各自处理。</p>
+<p>这其实不是简单增加几个开关，而是整个发布逻辑都需要重新考虑。</p>
+<p>还有一些事情，现在想起来挺有意思的。</p>
+<p>有一次简历意外被推到了公开仓库。后来虽然加了排除规则，但清理历史的时候才发现，旧记录依然可能被访问。最后不得不重新处理仓库，把相关内容彻底清理掉。</p>
+<p>这件事让我意识到，涉及私人文件的安全问题，不能仅仅依赖自己记得配置排除规则。默认的安全策略应该足够谨慎，不能上传的东西，就不应该进入公开发布的产物。</p>
+<p>老博客迁移之后也遇到过类似的问题。新网站已经上线了，但旧页面仍然可以通过一些历史链接访问。后来检查同步逻辑才发现，原来的方式只会新增和覆盖，不会主动清理旧文件。最终调整为镜像同步，并清理了 198 个残留文件和 103 个空目录。</p>
+<p>这些问题都不是那种特别复杂的技术难题。</p>
+<p>但它们很真实。也正是这些细节，让一个「功能已经做出来」的东西，和一个「真正愿意每天使用」的工具之间，出现了差距。</p>
+<p><img src="/images/1795960012363403463-fa874813a6e9.png" alt="从散乱的文件与路径，到一个统一的工作区"></p>
+<h2>AI Coding 最有意思的地方，可能就是你可以一直改</h2>
+<p>这次开发有一个很明显的感受。</p>
+<p>以前自己做一个项目，很多时候在开始之前，就需要花不少时间想清楚整体结构、技术方案、接口设计和具体实现。很多想法，即使觉得有意思，也会因为实现成本太高，最后停留在想法阶段。</p>
+<p>这次不太一样。</p>
+<p>我可以先把自己的想法说出来，让 AI 实现一个版本，然后直接打开页面去体验。体验之后，发现哪里不舒服，再继续调整。</p>
+<p>有时候我甚至不知道应该怎么准确描述问题。</p>
+<p>我可能只会说：「这个设计不太好看。」</p>
+<p>或者：「这个操作感觉有点绕。」</p>
+<p>甚至有时候会直接说：「不是，我想要的不是这个意思。」</p>
+<p>然后我们再继续沟通，尝试不同的方案。</p>
+<p>这并不是一个特别标准、特别高效的开发流程。如果按照传统软件开发的方式，可能需要先把需求明确下来，再进行设计、开发和测试。</p>
+<p>但对于这种个人项目，我反而觉得这种方式挺适合自己。</p>
+<p>因为很多需求，本来就是在实际使用中才逐渐明确的。</p>
+<p>我并不是一开始就知道最终的界面应该是什么样，也不是提前设计好所有功能。很多东西是在看见第一版之后，才意识到自己真正想要的是什么。</p>
+<p>AI 帮我快速完成实现，而我可以把更多时间花在体验、判断和修改上。</p>
+<p>当然，这个过程也不是一直顺利。AI 有时候会理解错，有时候改完一个地方，另一个地方又出现问题。有些看起来很简单的修改，也需要来回沟通好几次。</p>
+<p>但整体而言，这种开发方式让我能够更直接地把脑子里的想法变成一个真实的软件，然后再根据实际体验不断调整。</p>
+<p>这可能是我这次最明显的感受。</p>
+<p><img src="/images/1795960012909551922-31a3b33010f8.png" alt="反复体验、修改、再体验"></p>
+<h2>三个平台，我希望它们各自做好自己的事</h2>
+<p>这次平台搭建完成之后，我最满意的一个部分，是终于把个人博客、GitHub Pages 和微信公众号这三个发布渠道统一管理起来了。</p>
+<p>这三个平台对我来说，其实有着不同的意义。</p>
+<p>个人博客是自己的地方。</p>
+<p>我想写什么就写什么。技术、工作、学习、生活、一些突然冒出来的想法，甚至某段时间的情绪和经历，都可以放在这里。它不需要考虑流量，也不需要考虑别人是不是喜欢。更多时候，我希望它能成为一个长期记录和沉淀的地方。</p>
+<p>GitHub Pages 则更偏向技术展示。</p>
+<p>一些项目、技术文章、架构思考、代码实践，可以放在这里。别人打开我的 GitHub，不只是看到代码，也可以通过这些内容了解我做过什么、如何思考问题，以及我对技术的理解。</p>
+<p>微信公众号对我来说，是一个更加方便的分享入口。</p>
+<p>很多时候，别人可能不会专门打开你的个人博客，也不会去翻 GitHub。但一篇公众号文章，一个链接，或者一个二维码，就能让别人比较方便地了解你。</p>
+<p>它也许是一个分享技术思考的地方，也许是一个让别人了解自己的入口。我还没有特别明确地想好以后如何运营它，但至少现在，我希望能够把自己真正想表达的东西认真地整理好，再分享出去。</p>
+<p>所以，我并不希望这三个平台只是简单地复制同一份内容。</p>
+<p>同一篇文章，可以选择发布到其中一个平台，也可以发布到多个平台。每个平台的发布状态独立管理，想发布就发布，想撤回就撤回，想重新发布也可以单独处理。</p>
+<p>这次终于把这部分流程打通了。</p>
+<p>以前需要考虑很多不同的操作，现在基本都可以在自己的管理平台里完成。文章写完之后，剩下的事情简单了很多。</p>
+<p><img src="/images/1795960013215086047-3f902fc79199.png" alt="一份内容，三个彼此独立的发布渠道"></p>
+<h2>现在，它已经可以正常使用了</h2>
+<p>到目前为止，整个系统已经基本搭建完成。</p>
+<p>文章编辑、内容管理、图片处理、不同平台的发布，以及一些基础的站点功能，都已经整合到一起。个人博客、GitHub 和微信公众号这三个渠道，目前也已经打通，整体使用下来没有明显问题。</p>
+<p>技术上，这套系统使用 React、Go、MySQL 和 MinIO，通过 Docker Compose 部署。文章的 Markdown 渲染、代码高亮、公式、图表等内容也做了相应处理。不同平台有各自的发布流程和记录，后面如果需要增加新的发布渠道，也可以在现有结构上扩展。</p>
+<p>当然，也不是所有功能都已经完成。</p>
+<p>原本我还想顺手把播客这部分也做进去，但涉及本地 Ollama 模型的处理，实际速度比较慢，体验不太理想，所以暂时先放一放。</p>
+<p>我不太想为了让项目看起来完整，就把一个体验还不够好的功能硬塞进去。既然做工具是为了让自己用得舒服，那不舒服的东西，就先不着急。</p>
+<p>至少现在，这个博客平台已经能够满足我目前绝大部分的使用需求了。</p>
+<h2>当实现变得容易，我开始更在意什么</h2>
+<p>这次周末项目做完之后，我其实有一个挺明显的感受。</p>
+<p>AI Coding 确实正在改变开发软件的方式。</p>
+<p>以前有很多想法，我可能会先考虑实现成本。需要搭建什么框架、写多少代码、维护起来会不会很麻烦。如果一个项目涉及的东西比较多，可能还没开始做，就已经觉得有些累了。</p>
+<p>现在，很多事情可以先尝试起来。</p>
+<p>你可以把想法说出来，让 AI 帮你搭一个版本。然后打开它，实际用一用，再决定下一步怎么改。很多以前需要花很长时间才能验证的想法，现在可以更快地看到结果。</p>
+<p>但这次也让我更加确定一件事：<strong>一个东西能做出来，并不意味着它已经做好了。</strong></p>
+<p>AI 可以很快生成一个页面，可以实现一个功能，可以搭建一套系统。但它并不知道这个操作是不是符合我的习惯，也不知道一个按钮放在那里是不是合理，更不知道某个功能虽然可以运行，却让我每次使用都觉得麻烦。</p>
+<p>这些事情，最终还是需要有人真正去使用它、感受它、判断它。</p>
+<p>这两天我花了不少时间做的，其实就是这些事情。</p>
+<p>不断地打开页面，不断地操作，不断地发现一些小问题，然后再修改。有些修改涉及代码，有些只是调整一下交互方式。但每一次调整，都让这个工具更接近我真正想要的样子。</p>
+<p>我越来越觉得，当实现一个想法的成本逐渐降低之后，开发者需要关注的东西并没有变少。</p>
+<p>相反，可能更加需要清楚自己为什么做这个东西，它到底解决了什么问题，以及最终做出来的东西是不是值得使用。</p>
+<p>代码可以很快生成，功能也可以很快实现。</p>
+<p>但一个工具究竟好不好用，可能还是要等真正用过之后才知道。</p>
+<h2>写完文章，然后发布</h2>
+<p>还有一件挺有意思的事。</p>
+<p>这篇文章本身，也是在这套流程里完成的。</p>
+<p>我没有一开始就打开编辑器，从第一句话开始慢慢写。而是把自己这两天做项目的经历、想法、感受，通过语音和自然语言表达出来，再让 AI 帮我整理、组织和润色。</p>
+<p>接下来，文章可以在自己的博客平台里编辑、预览、配图，最后发布到不同的平台。</p>
+<p>整个过程和我这次开发系统的初衷其实挺一致的。</p>
+<p>我希望自己能够把更多注意力放在真正想表达的内容上，而不是花时间处理那些重复的操作。</p>
+<p>以前，我可能需要先考虑文章怎么写、图片怎么处理、格式怎么调整、最后怎么发布。</p>
+<p>现在，很多事情都可以交给工具完成。</p>
+<p>而我只需要把想法说清楚，再认真看看最终的结果是不是自己想要的。</p>
+<p>这个周末，花了两天时间，做了一个自己一直想做的东西。</p>
+<p>它可能没有什么特别复杂的技术，也不是什么惊天动地的项目。但对于我来说，能够把一个想法真正落地，并且做成一个自己愿意长期使用的工具，已经是一件挺开心的事。</p>
+<p>而且，下一次当我突然有一个新的想法时，我大概不会再像以前那样，先考虑要花多少时间才能实现。</p>
+<p>我可能会直接打开 WorkBuddy，先把它说出来。</p>
+<p>然后，试试看。</p>
+</div><footer class="post-nav"><a href="/zh/index.html#posts">← 返回文章列表</a></footer></article></main>
+<footer class="site-footer">
+  <span class="footer-copy">© 2026 MyBlogOS</span>
+  
+</footer>
+</body>
+</html>

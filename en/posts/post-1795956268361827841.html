@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Just Wanted Blogging to Be a Little Easier · iamhotcenplotz</title>
+<meta name="description" content="Welcome to Jiyu&#39;s blog">
+<meta property="og:type" content="article">
+<meta property="og:title" content="I Just Wanted Blogging to Be a Little Easier">
+<meta property="og:description" content="One weekend, I quit patching Hugo and built my own place to write. Most of those two days went into telling the AI &#39;nah, this still isn&#39;t right.&#39; The best part when it was done: I finish a post, and the rest basically takes care of itself.">
+<meta property="og:url" content="https://www.iamhotcenplotz.com/en/posts/post-1795956268361827841.html">
+<meta property="og:image" content="https://www.iamhotcenplotz.com/images/1795960011884266004-7ba3f8e985a0.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/images/1795938397387944763-43d9942853e5.png">
+<link rel="canonical" href="https://www.iamhotcenplotz.com/en/posts/post-1795956268361827841.html">
+<link rel="alternate" hreflang="zh" href="https://www.iamhotcenplotz.com/zh/posts/post-1795956268361827841.html">
+<link rel="alternate" hreflang="en" href="https://www.iamhotcenplotz.com/en/posts/post-1795956268361827841.html">
+<link rel="alternate" hreflang="x-default" href="https://www.iamhotcenplotz.com/en/posts/post-1795956268361827841.html">
+
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+  
+  
+  
+  
+  if (window.mermaid) {
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "base",
+      themeVariables: {
+        background: "#fffdf8",
+        primaryColor: "#f0e2d8",
+        primaryTextColor: "#23201c",
+        primaryBorderColor: "#a8562f",
+        lineColor: "#8a8176",
+        secondaryColor: "#f6f3ed",
+        tertiaryColor: "#fffdf8",
+        fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+        fontSize: "15px",
+        mainBkg: "#f0e2d8",
+        nodeBorder: "#a8562f",
+        nodeTextColor: "#23201c",
+        textColor: "#23201c",
+        labelBackground: "#fffdf8",
+        edgeLabelBackground: "#fffdf8",
+        defaultLinkColor: "#8a8176",
+        clusterBkg: "#f6f3ed",
+        clusterBorder: "#e6dfd3",
+        titleColor: "#23201c",
+        actorBkg: "#f0e2d8",
+        actorBorder: "#a8562f",
+        actorTextColor: "#23201c",
+        signalColor: "#8a8176",
+        signalTextColor: "#23201c"
+      }
+    });
+    mermaid.run({ querySelector: ".mermaid" });
+  }
+
+  
+  
+  document.querySelectorAll(".lang-switch").forEach(function (sw) {
+    var thumb = sw.querySelector(".lang-thumb");
+    var travel = 39; 
+    var dragging = false, moved = false, startX = 0, base = 0, pressed = null;
+
+    function go(lang) {
+      if (!lang || lang === sw.getAttribute("data-current")) return;
+      var url = sw.getAttribute(lang === "en" ? "data-en" : "data-zh");
+      if (url) window.location.href = url;
+    }
+    sw.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      dragging = true; moved = false; startX = e.clientX;
+      base = sw.getAttribute("data-current") === "en" ? travel : 0;
+      var opt = e.target.closest ? e.target.closest(".lang-opt") : null;
+      pressed = opt ? opt.getAttribute("data-lang") : null;
+      thumb.style.transition = "none";
+      try { sw.setPointerCapture(e.pointerId); } catch (ignore) {}
+    });
+    sw.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 3) moved = true;
+      if (!moved) return;
+      var x = Math.max(0, Math.min(travel, base + dx));
+      thumb.style.transform = "translateX(" + x + "px)";
+    });
+    function finish(e) {
+      if (!dragging) return;
+      dragging = false;
+      thumb.style.transition = "";
+      thumb.style.transform = "";
+      if (!moved) { go(pressed); pressed = null; return; }
+      var dx = e.clientX - startX;
+      var current = sw.getAttribute("data-current");
+      go(current === "en" ? (dx < -12 ? "zh" : "en") : (dx > 12 ? "en" : "zh"));
+      pressed = null;
+    }
+    sw.addEventListener("pointerup", finish);
+    sw.addEventListener("pointercancel", function () {
+      dragging = false; pressed = null;
+      thumb.style.transition = ""; thumb.style.transform = "";
+    });
+    sw.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); go("zh"); }
+      if (e.key === "ArrowRight") { e.preventDefault(); go("en"); }
+    });
+    sw.querySelectorAll(".lang-opt").forEach(function (btn) {
+      btn.addEventListener("click", function () { if (!moved) go(btn.getAttribute("data-lang")); });
+    });
+  });
+});
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="site-title"><a href="/en/index.html">iamhotcenplotz</a></div>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="/en/index.html">Home</a><a href="/en/index.html#posts">Posts</a>
+    </nav>
+    <div class="header-actions">
+      
+      <div class="lang-switch" data-current="en" data-zh="/zh/posts/post-1795956268361827841.html" data-en="/en/posts/post-1795956268361827841.html"
+           role="group" aria-label="语言切换">
+        <span class="lang-thumb" aria-hidden="true"></span>
+        <button type="button" class="lang-opt" data-lang="zh"
+                aria-pressed="false" aria-label="切换为中文">中</button>
+        <button type="button" class="lang-opt active" data-lang="en"
+                aria-pressed="true" aria-label="Switch to English">EN</button>
+      </div>
+      <div class="social-icons">
+        <a href="https://github.com/thisishotcenplotz" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="container"><article class="prose"><header class="post-head"><p class="eyebrow">Posts</p><h1>I Just Wanted Blogging to Be a Little Easier</h1><div class="post-meta"><time datetime="2026-11-29T20:44:28+08:00">Nov 29, 2026</time><span class="sep">·</span><span>39 min read</span></div></header><div class="prose-body"><p>One weekend morning I realized I was done messing with my old Hugo blog.</p>
+<p>Nothing wrong with Hugo, honestly. It's fast, it's solid, and as a static site generator it's got pretty much everything you'd ask for. But the longer I used it, the more little things started to grate. Writing a post meant dealing with images. Editing something meant thinking about what it'd do on the other platforms. Want one small new feature? Go dig through config files and templates again. None of it was hard. Stacked up together, though, it slowly killed the urge to write anything at all.</p>
+<p>So I flipped the whole thing around: instead of patching it forever, why not build the blog tool I actually wanted to use?</p>
+<p>No grand plan this time. I had a free weekend, opened WorkBuddy, and just started talking — what I wanted, what to build, how it looked, what to change. Two days later, the thing that had only been in my head was a system I could actually use.</p>
+<p>Looking back, it was a pretty fun couple of days.</p>
+<p><img src="/images/1795960011884266004-7ba3f8e985a0.png" alt="A weekend desk: laptop, coffee, notes, and window light"></p>
+<h2>Hugo Was Fine. I Just Wanted It to Work My Way.</h2>
+<p>I'd used Hugo for years and genuinely liked it.</p>
+<p>But the more I wrote, the more I wanted. Bilingual posts, image management, publishing to different places, revisions, some basic stats. You can solve every one of those with some tool or other. It's just that each new want came with a little more stuff I had to handle myself.</p>
+<p>Sometimes all I wanted was to write one post. Instead I'd be uploading an image, checking the path, fixing the Markdown, and then figuring out where the thing was going to end up.</p>
+<p>Keep more than one platform alive and you're doing that whole dance separately for each one.</p>
+<p>Small stuff, all of it. But I've learned that small stuff is exactly what decides whether I keep using a tool.</p>
+<p>I've got one pretty simple rule for anything I build: <strong>it should let me be as lazy as I want.</strong></p>
+<p>That doesn't mean doing nothing. It means the tool should eat the repetitive, pointless motions for me.</p>
+<p>Upload an image, the path fills itself in. Write a paragraph, the preview is already there. Hit publish, don't make me go read a config file. And sensible defaults belong in the system from day one, not in a dialog box asking me to pick.</p>
+<p>When I open it, I want to do the thing I came to do — not spend ten minutes learning how the tool wants me to do it.</p>
+<p>So I wasn't after another Markdown-to-static-site blog. I wanted one place that felt easy the whole way through: writing, assets, and getting the post out to wherever it needed to go.</p>
+<h2>A Whole Weekend of Saying &quot;Nah, Not Quite&quot;</h2>
+<p>Most of those two days didn't go into figuring out the tech. They went into using the thing and telling the AI, over and over, &quot;this part feels off.&quot;</p>
+<p>Plenty of first versions worked fine. They just didn't feel right once I actually clicked through them.</p>
+<p>Publishing, for example.</p>
+<p>The first cut put it in a modal: open it, pick a platform, confirm, done. Nothing broken. I tried it a few times and it still felt like too many steps.</p>
+<p>I didn't want a whole extra screen every time I shipped a post. I wanted to find the row in the list, expand the platforms right there, see the state, and publish or pull it back in place.</p>
+<p>So we changed it. Again.</p>
+<p>Then there was how the three platforms talked to each other.</p>
+<p>At first it looked like a checkbox problem: pick where it goes, done. Once I'd actually thought it through, that wasn't it at all.</p>
+<p>I wanted them completely independent.</p>
+<p>Publishing to my own blog shouldn't drag GitHub along. Pushing a draft to WeChat shouldn't touch what's live on the site. Pull a post from one place and the other two shouldn't even notice. Same for republishing later — each one on its own.</p>
+<p>That's not a few more toggles. That's a different publishing model underneath.</p>
+<p>A couple of other things still make me laugh.</p>
+<p>My resume accidentally made it into a public repo. I added an exclude rule. Then I went to clean the history and found the old commits were still reachable. Ended up having to rebuild the repo to actually get rid of it.</p>
+<p>That one taught me not to bet private files on remembering an exclude rule. The default has to be safe on its own: if I didn't explicitly put something there, it doesn't go into the public build.</p>
+<p>The migration had a cousin of the same bug. New site was live, but old Hugo URLs still resolved. Turned out the sync only added and overwrote — it never deleted. Switched it to a real mirror and cleared out 198 stale files and 103 empty directories.</p>
+<p>None of these were hard engineering problems.</p>
+<p>They were real, though. And they're exactly the distance between &quot;the feature exists&quot; and &quot;I'd actually open this every day.&quot;</p>
+<p><img src="/images/1795960012363403463-fa874813a6e9.png" alt="From scattered files and paths to one clean workspace"></p>
+<h2>The Best Part of AI Coding Is That You Can Keep Changing Your Mind</h2>
+<p>One thing hit me pretty hard this weekend.</p>
+<p>On a normal side project, I'd spend a lot of time up front deciding the architecture, the stack, the interfaces, the implementation. Plenty of ideas died right there, at the &quot;is this even worth it&quot; stage.</p>
+<p>This time was different.</p>
+<p>I could just say the idea out loud, let the AI build a version, open it, use it, notice what bugged me, and say so.</p>
+<p>Half the time I couldn't even describe the problem properly.</p>
+<p>It'd come out as &quot;eh, this looks wrong.&quot;</p>
+<p>Or &quot;this takes too many clicks.&quot;</p>
+<p>Or the classic: &quot;No — that's not what I meant.&quot;</p>
+<p>And we'd keep talking and try another version.</p>
+<p>It's not a clean, textbook process. The proper way is to nail the requirements, then design, then build, then test.</p>
+<p>For a personal project, though, this suited me better.</p>
+<p>Because most of what I wanted only became clear once I was using the thing.</p>
+<p>I didn't know the final UI going in, and I hadn't spec'd every feature. Seeing v1 is what told me what I actually wanted.</p>
+<p>The AI handled implementation fast, which left me more room for the part I care about: using, judging, and fixing.</p>
+<p>It wasn't smooth the whole way. Sometimes it misread me. Sometimes a fix here broke something over there. Some tiny-looking changes took four rounds.</p>
+<p>But overall it let me go straight from an idea in my head to real software, then keep shaping it against how it actually felt.</p>
+<p>That's probably the biggest takeaway from the weekend.</p>
+<p><img src="/images/1795960012909551922-31a3b33010f8.png" alt="Trying, using, fixing, and trying again"></p>
+<h2>Three Places, Three Different Jobs</h2>
+<p>The part I'm happiest with is finally having my blog, GitHub Pages, and a WeChat official account managed from one place.</p>
+<p>They do three different things for me.</p>
+<p>The blog is mine.</p>
+<p>I put whatever I want there — tech, work, stuff I'm learning, life, random thoughts, even a stretch of mood I want to remember. No traffic goals, no worrying about whether anyone likes it. Mostly I want a place where things accumulate over years.</p>
+<p>GitHub Pages is the engineering side.</p>
+<p>Projects, technical write-ups, architecture notes, code practice. Someone landing on my GitHub should see more than repos — they should be able to tell what I've built, how I think, and how I approach the work.</p>
+<p>The WeChat official account is the easy hand-off.</p>
+<p>Realistically, people aren't going to open your blog or go dig through your GitHub. But a WeChat article, one link, one QR code — that's a pretty low-friction way for someone to get a read on you.</p>
+<p>Maybe it's a place for technical thoughts, maybe just an intro to who I am. I haven't figured out what I'm doing with it long term. For now I just want to put the things I actually mean into decent shape before I send them out.</p>
+<p>So no, I don't want the same post copy-pasted three times.</p>
+<p>One piece can go to one place or three. Each channel keeps its own state — publish, pull it back, republish later, all on its own.</p>
+<p>That's the part I finally got working.</p>
+<p>What used to be a pile of separate chores now mostly happens in one place. Once the writing is done, the rest is easy.</p>
+<p><img src="/images/1795960013215086047-3f902fc79199.png" alt="One article, three independent channels"></p>
+<h2>Where It Stands Right Now</h2>
+<p>The system's basically done.</p>
+<p>Editing, content, images, multi-channel publishing, the basic site plumbing — it's all in one place. Blog, GitHub, and WeChat are wired up, and so far I haven't hit anything that blocks me.</p>
+<p>Under the hood it's React, Go, MySQL, and MinIO, brought up with Docker Compose. Markdown rendering, code highlighting, math, diagrams — all handled. Each platform has its own publish path and its own records, so adding a fourth one later doesn't mean tearing anything apart.</p>
+<p>Not everything got finished, though.</p>
+<p>I wanted to fold podcast stuff in too, but the local Ollama step was slow enough that it just wasn't fun to use. I left it alone for now.</p>
+<p>I didn't feel like shipping a half-good feature just so the feature list looked complete. If the whole point is to make myself comfortable, the uncomfortable parts can wait.</p>
+<p>As it stands, it covers pretty much everything I need right now.</p>
+<h2>When Building Gets Cheap, What I Actually Care About</h2>
+<p>Finishing this left me with a fairly clear thought.</p>
+<p>AI coding really is changing how software gets made.</p>
+<p>I used to price out an idea first: what framework, how much code, how much upkeep. If it touched enough pieces, I'd be tired before I wrote a line.</p>
+<p>Now a lot of things are worth just trying.</p>
+<p>Say it out loud, let the AI stand up a version, open it, use it, then decide what to change. Ideas that used to take forever to validate now show up on screen fast.</p>
+<p>But this weekend also made me more sure of one thing: <strong>just because something got built doesn't mean it's done.</strong></p>
+<p>The AI can spit out a page, implement a feature, wire up a whole system. It has no idea whether that flow matches how I work, whether the button belongs there, or whether a feature that technically runs still annoys me every single time.</p>
+<p>That still needs a person to actually use it, feel it, and call it.</p>
+<p>Which is basically all I did for two days.</p>
+<p>Open a page, click around, find something small, fix it. Some fixes were code, some were just moving an interaction around. Every one of them moved the tool a little closer to the thing I actually wanted.</p>
+<p>The cheaper implementation gets, the more I suspect the job doesn't get smaller.</p>
+<p>If anything, you need to be clearer on why you're building it, what problem it's actually solving, and whether the result is worth using.</p>
+<p>Code comes fast now. Features come fast.</p>
+<p>Whether a tool is any good still takes someone living with it for a while to find out.</p>
+<h2>Write the Post, Then Ship It</h2>
+<p>One more thing I liked.</p>
+<p>This post went through the same pipeline.</p>
+<p>I didn't sit down and type it out from line one. I talked through the weekend — what happened, what I was thinking, how it felt — and let the AI organize, structure, and clean up the words.</p>
+<p>Then it landed in the blog platform for editing, preview, images, and finally publishing wherever it needs to go.</p>
+<p>Which is pretty much the reason I built the thing in the first place.</p>
+<p>I'd rather spend my attention on what I'm trying to say than on the same handful of chores.</p>
+<p>It used to be: how do I structure this, where do the images go, how's the formatting, and how does it get published.</p>
+<p>Now the tool eats most of that.</p>
+<p>I just have to say what I mean, then look hard at the result and decide if it's what I wanted.</p>
+<p>Two days, one weekend, and something I'd been meaning to build for a long time actually exists.</p>
+<p>There's no clever tech in it and it's not going to change the world. But getting an idea out of my head and into a tool I'd actually keep using — that made me pretty happy.</p>
+<p>And next time an idea shows up, I probably won't start by estimating how long it'd take.</p>
+<p>I'll probably just open WorkBuddy and say it out loud.</p>
+<p>Then see what happens.</p>
+</div><footer class="post-nav"><a href="/en/index.html#posts">← Back to posts</a></footer></article></main>
+<footer class="site-footer">
+  <span class="footer-copy">© 2026 MyBlogOS</span>
+  
+</footer>
+</body>
+</html>
